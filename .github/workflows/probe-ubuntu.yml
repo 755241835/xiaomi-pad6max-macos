@@ -1,0 +1,8 @@
+name: yudi runner probe 2
+on:
+  workflow_dispatch:
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "ubuntu runner ok"; df -h / | tail -1
