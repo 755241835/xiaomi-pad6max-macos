@@ -1,0 +1,17 @@
+name: yudi runner probe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: disk and tools
+        run: |
+          sw_vers
+          df -h /
+          du -sh /Applications/Xcode*.app 2>/dev/null | tail -2
+          which hdiutil aea ditto ipsw || true
