@@ -1,0 +1,14 @@
+name: yudi runner probe 3
+on:
+  workflow_dispatch:
+jobs:
+  m:
+    runs-on: macos-15
+    steps:
+      - name: capacity
+        run: |
+          sw_vers
+          df -h /
+          du -sh /Applications/Xcode*.app 2>/dev/null | tail -1
+          ls -d ~/Library/Developer/CoreSimulator/Runtimes/* 2>/dev/null | head -3
+          which hdiutil aea ditto
